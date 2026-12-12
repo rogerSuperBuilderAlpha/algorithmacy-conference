@@ -51,7 +51,7 @@ const TOOLS = [
         bios: { type: 'string', description: 'Author bio(s), ≤100 words each' },
         contribution: { type: 'string', description: 'One-sentence summary of what is new (optional)' },
         coi: { type: 'string', description: 'Conflicts of interest, or "none" (optional)' },
-        specialSession: { type: 'string', description: 'Special session to submit to, e.g. "Digital Sovereignty", "Algorithmic Literacy", or "Critical Cultural Research" (optional). Still pick a track.' },
+        specialSession: { type: 'string', description: 'Special session to submit to, e.g. "Agentic AI Ecosystems", "Digital Sovereignty", or "Critical Cultural Research" (optional). Still pick a track.' },
         conference: { type: 'string', enum: ['2026', '2027'], description: 'Conference year. Use "2027" for the Second Algorithmacy Conference. Omit to submit to 2026.' },
       },
       required: ['title', 'authors', 'email', 'type', 'track', 'keywords', 'abstract', 'outline', 'bios'],
