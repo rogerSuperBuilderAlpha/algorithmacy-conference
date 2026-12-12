@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Cookies · Algorithmacy</title>
-<meta name="description" content="Algorithmacy.org does not use analytics or advertising cookies. This page says what happens when you leave for Jotform, GitHub, or LinkedIn." />
+<meta name="description" content="Algorithmacy.org loads the Meta Pixel and Google Tag Manager. This page says what those tags record, and what happens when you leave for Jotform, GitHub, or LinkedIn." />
 <link rel="canonical" href="https://algorithmacy.org/cookies" />
 <link rel="stylesheet" href="/design-system/colors_and_type.css" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -14,6 +14,29 @@
 <link rel="stylesheet" href="/assets/css/submit-steps.css" />
 <link rel="stylesheet" href="/assets/css/fab.css" />
 <link rel="stylesheet" href="/assets/css/x-follow.css" />
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1781270322968859');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1781270322968859&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5G3TRQ8M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 </head>
 <body>
 
@@ -30,18 +53,18 @@
       <span><span class="back">← </span>Algorithmacy</span>
     </a>
     <div class="right">
-      <span>Last updated 11 October 2026</span>
+      <span>Last updated 12 December 2026</span>
     </div>
   </header>
 
   <section class="hero">
     <span class="eyebrow">
       <span class="num">Cookies</span>
-      <span>No analytics · no advertising</span>
+      <span>Meta Pixel and Google Tag Manager</span>
     </span>
     <h1 class="display">Cookies and tracking.</h1>
     <p class="lede">
-      This site does not set an analytics cookie or an advertising cookie. There is no consent banner, because there is no tracker on these pages to accept or refuse. The conference pages and the Studio sales page do not remember you.
+      Each page loads the Meta Pixel and a Google tag. They record the visit so we can measure traffic, including visits that come from an ad. The sections below say what is sent.
     </p>
   </section>
 
@@ -51,7 +74,13 @@
       <h2>What this site sets.</h2>
     </div>
     <p>
-      The conference pages and the Studio sales page do not write a cookie to recognize you on a later visit. The Studio form and the submission form do not store a cookie in your browser. The short-lived rate limit on those forms is kept on the server, and it is described in the <a href="/privacy">privacy notice</a>.
+      The Meta Pixel is a script from Meta Platforms, loaded from connect.facebook.net. The pixel id is 1781270322968859. When a page opens it sends Meta a page view: the page address, the time, and the data a browser sends with a request, including the IP address, the browser type, and the referring page. The page address includes the query string, so a link that already has a name or an email in the address sends that address with the page view. Meta may set a cookie in this browser, including one named _fbp, and _fbc when the visit came from a Meta ad. We use that record to see which ads brought someone here. Meta’s notice is at <a href="https://www.facebook.com/privacy/policy/">facebook.com/privacy/policy</a>.
+    </p>
+    <p>
+      Google Tag Manager is a script from Google, container GTM-5G3TRQ8M, loaded from googletagmanager.com. It starts Google’s measurement on the page and can send Google the same kind of visit data: page address, time, IP address, browser, and referrer. Google may set its own cookies, such as _ga. Google’s notice is at <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.
+    </p>
+    <p>
+      The Studio form and the submission form do not store their own cookie in your browser. The short-lived rate limit on those forms is kept on the server, and it is described in the <a href="/privacy">privacy notice</a>.
     </p>
     <p>
       Signing in at <a href="/portal/">/portal</a> is different. Firebase Authentication keeps that sign-in in this browser’s storage so you stay signed in on this device. It is the session for an invited client account. It is not an analytics cookie, and the conference pages do not set it. You can sign out in the portal, or clear the site’s data in the browser.
