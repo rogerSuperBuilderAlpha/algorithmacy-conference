@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const PIXEL = '1781270322968859';
-const GTM = 'GTM-5DKM6WQS';
+const GTM = 'GTM-5G3TRQ8M';
 const skip = new Set(['node_modules', 'public', '.next', 'design', '.git', 'coverage']);
 
 function htmlPages(dir, out = []) {

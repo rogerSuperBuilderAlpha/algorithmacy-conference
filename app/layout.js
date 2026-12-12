@@ -26,7 +26,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5DKM6WQS" />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5G3TRQ8M" />
         <script dangerouslySetInnerHTML={{ __html: googleTag }} />
         <script dangerouslySetInnerHTML={{ __html: metaPixel }} />
       </head>
