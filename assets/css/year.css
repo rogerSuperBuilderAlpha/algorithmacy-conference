@@ -75,6 +75,7 @@
 .media-soon{
   margin: 8px 0 22px;
 }
+.media-soon[hidden]{ display: none !important; }
 .media-soon-frame{
   min-height: 148px;
   padding: 28px 18px;

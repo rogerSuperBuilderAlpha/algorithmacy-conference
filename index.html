@@ -106,6 +106,7 @@
 <link rel="stylesheet" href="/assets/css/submit-modal.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,100..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -120,8 +121,7 @@
   "startDate": "2026-10-28",
   "endDate": "2026-10-31",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "description": "The first Algorithmacy Conference, held in Port of Spain from 28 to 31 October 2026, has concluded. The call for papers for the Second Algorithmacy Conference (2027) is open. Its theme is Decision Experience Design. Tentatively the last week of October 2027 (subject to change), in Port of Spain, Trinidad and Tobago. The abstract deadline is September 30, 2027. Review is rolling until then, so submissions are reviewed as they arrive. Open review, open access, public-pull-request intake.",
+    "description": "The first Algorithmacy Conference, held in Port of Spain from 28 to 31 October 2026, has concluded. The call for papers for the Second Algorithmacy Conference (2027) is open. Its theme is Decision Experience Design. Tentatively the last week of October 2027 (subject to change), in Port of Spain, Trinidad and Tobago. The abstract deadline is September 30, 2027. Review is rolling until then, so submissions are reviewed as they arrive. Open review, open access, public-pull-request intake.",
   "location": {
     "@type": "Place",
     "name": "Port of Spain",
@@ -191,6 +191,7 @@
 </style>
 <link rel="stylesheet" href="/assets/css/x-follow.css" />
 <link rel="stylesheet" href="/assets/css/year.css" />
+<link rel="stylesheet" href="/assets/css/cfp-2027.css" />
 <link rel="stylesheet" href="/assets/css/submit-form.css" />
 <!-- Meta Pixel Code -->
 <script>
@@ -216,11 +217,11 @@ src="https://www.facebook.com/tr?id=1781270322968859&ev=PageView&noscript=1"
   gtag('js', new Date());
 </script>
 </head>
-<body>
+<body class="year-2027">
 
 <main class="stage" role="main">
 
-  <section class="thanks" id="thanks" aria-labelledby="thanks-title">
+  <section class="thanks" id="thanks" aria-labelledby="thanks-title" hidden>
     <div class="thanks-top">
       <p class="thanks-kicker">Port of Spain · 28–31 October 2026</p>
       <button type="button" class="thanks-close" id="thanks-close" hidden aria-label="Close thank-you message">
@@ -252,7 +253,7 @@ src="https://www.facebook.com/tr?id=1781270322968859&ev=PageView&noscript=1"
     })();
   </script>
 
-  <section class="media-soon" id="media" aria-label="Conference media">
+  <section class="media-soon" id="media" aria-label="Conference media" hidden>
     <div class="media-soon-frame">
       <p class="media-soon-kicker">From the meeting</p>
       <p class="media-soon-text">Photos, videos and more coming soon</p>
@@ -261,8 +262,8 @@ src="https://www.facebook.com/tr?id=1781270322968859&ev=PageView&noscript=1"
 
   <div class="year-bar">
     <div class="year-tablist" id="year-tabs" role="tablist" aria-label="Conference year">
-      <button type="button" class="year-tab" id="year-tab-2026" role="tab" aria-controls="2026" aria-selected="false" tabindex="-1" data-year="2026">2026<span class="visually-hidden"> conference</span></button>
-      <button type="button" class="year-tab" id="year-tab-2027" role="tab" aria-controls="2027" aria-selected="true" tabindex="0" data-year="2027">2027<span class="visually-hidden"> call for papers</span></button>
+      <button type="button" class="year-tab" id="year-tab-2026" role="tab" aria-controls="2026" aria-selected="false" tabindex="-1" data-year="2026">2026 · First conference (archive)</button>
+      <button type="button" class="year-tab" id="year-tab-2027" role="tab" aria-controls="2027" aria-selected="true" tabindex="0" data-year="2027">2027 · Second conference (call for papers)</button>
     </div>
     <a class="year-x" href="https://x.com/algorithmacy" target="_blank" rel="noopener noreferrer" aria-label="Algorithmacy on X (@algorithmacy)">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -1292,12 +1293,55 @@ src="https://www.facebook.com/tr?id=1781270322968859&ev=PageView&noscript=1"
   </div>
 
   <div role="tabpanel" id="2027" aria-labelledby="year-tab-2027">
-    <figure class="cfp-hero">
-      <img src="/images/hero-algorithmacy-2027.png" width="1672" height="878" alt="Algorithmacy Conference 2027. Call for Papers. Decision Experience Design. Animation, algorithmacy, and the human decider, shown as animation frames with missing frames between the keyframes." />
-    </figure>
+    <header class="cfp27-hero">
+      <p class="cfp27-kicker">Second Algorithmacy Conference · 2027</p>
+      <h1>Second Algorithmacy Conference</h1>
+      <p class="cfp27-theme">Decision Experience Design</p>
+      <div class="cfp27-strip" aria-label="Key dates and location">
+        <div>
+          <span class="cfp27-meta-k">When</span>
+          <p>Tentatively the last week of October 2027 (subject to change)</p>
+        </div>
+        <div>
+          <span class="cfp27-meta-k">Where</span>
+          <p>Port of Spain, Trinidad and Tobago</p>
+        </div>
+        <div>
+          <span class="cfp27-meta-k">Abstracts</span>
+          <p>Due September 30, 2027. Review is rolling until then.</p>
+        </div>
+      </div>
+      <div class="cfp27-ctas">
+        <a class="cfp27-btn" href="#cfp-2027-form">Submit an abstract</a>
+        <a class="cfp27-btn ghost" href="/#2026">See the 2026 conference →</a>
+      </div>
+      <figure class="cfp-hero">
+        <img src="/images/hero-algorithmacy-2027.png" width="1672" height="878" alt="Algorithmacy Conference 2027. Call for Papers. Decision Experience Design. Animation, algorithmacy, and the human decider, shown as animation frames with missing frames between the keyframes." />
+      </figure>
+    </header>
+
+    <aside class="cfp27-context" aria-labelledby="first-event-context">
+      <p class="cfp27-kicker">First event context</p>
+      <h2 id="first-event-context">This is the second Algorithmacy Conference.</h2>
+      <p>
+        The first Algorithmacy Conference met in Port of Spain from 28 to 31 October 2026 and has concluded.
+        If you are new to the series, open the 2026 tab for the concluded program, keynotes, speakers, and panels.
+      </p>
+      <ol class="cfp27-timeline">
+        <li>
+          <span class="cfp27-step-k">2026</span>
+          <span>First conference · concluded. <a href="/#2026">See the 2026 conference →</a></span>
+        </li>
+        <li>
+          <span class="cfp27-step-k">2027</span>
+          <span>Second conference · call for papers open.</span>
+        </li>
+      </ol>
+    </aside>
+
     <article class="cfp" id="cfp-2027">
       <p class="cfp-kicker">Call for papers · open</p>
-      <h1 id="cfp-2027-title">Second Algorithmacy Conference (2027): Decision Experience Design</h1>
+      <h2 id="cfp-2027-title">Second Algorithmacy Conference (2027): Decision Experience Design</h2>
       <p class="cfp-meta">Tentatively the last week of October 2027 (subject to change), in Port of Spain, Trinidad and Tobago. Abstracts due September 30, 2027.</p>
 
       <div class="year-bar cfp-version-bar">
@@ -1402,7 +1446,46 @@ src="https://www.facebook.com/tr?id=1781270322968859&ev=PageView&noscript=1"
         </div>
       </div><!-- /cfp-ai-polish -->
 
-      <div class="sched" id="special-sessions-2027">
+      <section class="cfp27-sec" id="tracks-2027" aria-labelledby="tracks-2027-title">
+        <div class="cfp27-sec-head">
+          <span class="cfp27-num">01</span>
+          <h2 id="tracks-2027-title">Six tracks</h2>
+        </div>
+        <p>The 2027 call uses six tracks for 2027 (TR.01 through TR.06). A 2026 submission still uses five tracks for 2026 (TR.01 through TR.05).</p>
+        <div class="cfp27-tracks">
+          <a class="track-tile" href="#f-track">
+            <span class="track-tile-id">TR.01</span>
+            <h3>Decision Experience Design (DXD) and Choice Architecture</h3>
+          </a>
+          <a class="track-tile" href="#f-track">
+            <span class="track-tile-id">TR.02</span>
+            <h3>Animation Theory, Missing Frames, and the Aesthetics of AI Interfaces</h3>
+          </a>
+          <a class="track-tile" href="#f-track">
+            <span class="track-tile-id">TR.03</span>
+            <h3>Construct, Theory, and Epistemology of Algorithmacy</h3>
+          </a>
+          <a class="track-tile" href="#f-track">
+            <span class="track-tile-id">TR.04</span>
+            <h3>Platform Co-optation, Algorithmic Management, and Triadic Coordination</h3>
+          </a>
+          <a class="track-tile" href="#f-track">
+            <span class="track-tile-id">TR.05</span>
+            <h3>The Human Decider: Cognitive, Biological, and Affective Dimensions</h3>
+          </a>
+          <a class="track-tile" href="#f-track">
+            <span class="track-tile-id">TR.06</span>
+            <h3>Stratification, Labor, and the Hidden Animator</h3>
+          </a>
+        </div>
+      </section>
+
+      <section class="cfp27-sec" id="special-sessions-2027">
+        <div class="cfp27-sec-head">
+          <span class="cfp27-num">02</span>
+          <h2>Special session</h2>
+        </div>
+        <div class="sched">
         <div class="sec-head">
           <h2>Special session</h2>
           <span class="meta">1 named · more to be announced</span>
@@ -1418,9 +1501,14 @@ src="https://www.facebook.com/tr?id=1781270322968859&ev=PageView&noscript=1"
             </div>
           </article>
         </div>
-      </div>
+        </div>
+      </section>
 
-      <h2>Submission types and format</h2>
+      <section class="cfp27-sec">
+        <div class="cfp27-sec-head">
+          <span class="cfp27-num">03</span>
+          <h2>Submission types and format</h2>
+        </div>
       <ul>
         <li><strong>Full paper.</strong> Original research, 6 to 8 pages.</li>
         <li><strong>Note.</strong> A short contribution, 2 to 3 pages.</li>
@@ -1442,8 +1530,13 @@ src="https://www.facebook.com/tr?id=1781270322968859&ev=PageView&noscript=1"
         The pull-request timestamp is the authorship-priority record.
         AI assistance is welcome and confers no penalty. The standard is the quality of the contribution.
       </p>
+      </section>
 
-      <h2>Dates, location, and deadline</h2>
+      <section class="cfp27-sec">
+        <div class="cfp27-sec-head">
+          <span class="cfp27-num">04</span>
+          <h2>Dates, location, and deadline</h2>
+        </div>
       <p>
         Tentatively the last week of October 2027 (subject to change).
         The location is Port of Spain, Trinidad and Tobago.
@@ -1456,8 +1549,13 @@ src="https://www.facebook.com/tr?id=1781270322968859&ev=PageView&noscript=1"
         Award names for 2027 are to be announced.
         The first named special session for 2027 is <a href="/submit#agentic-ai-ecosystems">Agentic AI Ecosystems: Multi-Agent Collaboration, Autonomy, and Orchestration</a>, chaired by Dr. Uohna Thiessen (Break Through Tech AI, Cornell Tech). To submit to it, name it in the special-session field. Further special sessions are to be announced.
       </p>
+      </section>
 
-      <h2>How to submit</h2>
+      <section class="cfp27-sec">
+        <div class="cfp27-sec-head">
+          <span class="cfp27-num">05</span>
+          <h2>How to submit</h2>
+        </div>
       <p>
         The 2027 call uses the same four paths as 2026. Each path ends as a public pull request on
         <a href="https://github.com/rogerSuperBuilderAlpha/algorithmacy-conference">the conference repository</a>.
@@ -1474,9 +1572,13 @@ src="https://www.facebook.com/tr?id=1781270322968859&ev=PageView&noscript=1"
         Questions go to Roger Hunt at <a href="mailto:rhunt@bentley.edu">rhunt@bentley.edu</a>, or as an issue on the repository.
         The 2026 program, papers, and review policy remain on the <a href="#2026">2026</a> tab.
       </p>
+      </section>
 
-      <div class="cfp-form-head">
-        <h2 id="cfp-2027-form">Web form</h2>
+      <div class="cfp-form-head cfp27-sec">
+        <div class="cfp27-sec-head">
+          <span class="cfp27-num">06</span>
+          <h2 id="cfp-2027-form">Web form</h2>
+        </div>
         <p>
           Fill in the form and confirm your email. The pull request opens when you confirm, and its timestamp is your priority record.
           One submission per email for this conference year. To revise, resubmit with the same email and confirm again.
@@ -1610,6 +1712,7 @@ src="https://www.facebook.com/tr?id=1781270322968859&ev=PageView&noscript=1"
       </div>
     </footer>
   </div>
+
 
 </main>
 
