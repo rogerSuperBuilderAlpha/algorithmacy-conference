@@ -20,7 +20,7 @@ Each module owns both its desktop and its responsive (`@media`) rules.
 | `tracks.css`  | Tracks & Questions accordion (**shared** by home + submit) |
 | `tester.css`  | the algorithmacy tester — cards, output, reveal state |
 | `tester-controls.css` | tester mode/difficulty toolbar, MC choices, hints, save strip |
-| `fab.css`     | floating submit button |
+| `fab.css`     | floating Conference / Studio / Cohorts switch |
 | `promo.css`   | above-the-fold CONFERENCE 2026 banner, schedule, keynotes |
 | `submit.css`  | the `/submit` page — base, topstrip, hero, section, prompt box |
 | `submit-steps.css` | `/submit` how-it-works, manual steps, policy list, footer, responsive |
