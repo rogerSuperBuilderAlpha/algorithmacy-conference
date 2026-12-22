@@ -33,7 +33,12 @@ The page at https://algorithmacy.org/#2027 shows two wordings of this call. The 
 
 A 2026 submission still uses TR.01 through TR.05. Types are unchanged: full paper (6 to 8 pages), note (2 to 3 pages), panel (3 to 4 participants), poster (with a one-page extended abstract), and practitioner report (2 to 4 pages).
 
-Submit at https://algorithmacy.org/#2027. The web form posts to `POST https://algorithmacy.org/api/submit` with `conference` set to `2027`. The MCP server remains https://algorithmacy.org/api/mcp and accepts `conference: "2027"`. A manual pull request uses `Conference: 2027` in the submission file and the title form `[2027] [Type] [TR.0X] Your title`. A 2027 submission is stored separately from a 2026 submission by the same email. Tentatively the last week of October 2027 (subject to change), in Port of Spain, Trinidad and Tobago. The abstract deadline is September 30, 2027. Review is rolling until then, so submissions are reviewed as they arrive. No 2027 keynote or publication partner has been announced. Travel support, if any, and award names are to be announced.
+Submit at https://algorithmacy.org/#2027 or https://algorithmacy.org/submit. The 2027 web form posts to `POST https://algorithmacy.org/api/submit` with `conference` set to `2027`. The first named special session for 2027 is Agentic AI Ecosystems, chaired by Dr. Uohna Thiessen of Cornell Tech. The MCP server remains https://algorithmacy.org/api/mcp and accepts `conference: "2027"`. A manual pull request uses `Conference: 2027` in the submission file and the title form `[2027] [Type] [TR.0X] Your title`. A 2027 submission is stored separately from a 2026 submission by the same email. Tentatively the last week of October 2027 (subject to change), in Port of Spain, Trinidad and Tobago. The abstract deadline is September 30, 2027. Review is rolling until then, so submissions are reviewed as they arrive. No 2027 keynote or publication partner has been announced. Travel support, if any, and award names are to be announced.
+
+
+## Research lab
+
+The public Algorithmacy Lab is at https://algorithmacy.org/research and https://github.com/rogerSuperBuilderAlpha/algorithmacy-lab. After the 22 December 2026 PyPhi 2.0 sprint, `foundations/` on `main` holds 149 foundations studies. These are in-silico computational findings on small Boolean models. Oracy and literacy baselines show zero macro emergence, while reciprocal algorithmic mediators sustain macro emergence and reach about 90–96% macro mass on XOR. The literacy-to-algorithmacy dial shows a mid-regime macro emergence peak. Four upstream PyPhi 2.0 fix pull requests, #157 through #160, were opened on wmayner/pyphi.
 
 ## 2026 archive
 
@@ -101,7 +106,7 @@ Intake is via pull request against the public GitHub repository, but no GitHub a
 
 ## Travel & support
 
-Full logistics page: https://algorithmacy.org/logistics (venue, getting there, accommodation, visas & entry, registration, travel support, and local info).
+Full logistics page: https://algorithmacy.org/logistics. 2027 venue, hotel, and travel are to be announced. The existing Port of Spain notes on that page are the 2026 archive.
 
 Limited travel support is available for scholars from low- and middle-income countries, doctoral students, and worker representatives; apply with your abstract.
 

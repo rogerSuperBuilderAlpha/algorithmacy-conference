@@ -263,6 +263,22 @@ test('2027 call uses the 2026 submission mechanism and states tentative dates, a
 test('public descriptions say 2026 has concluded and the 2027 call is open', () => {
   assert.match(html, /2026 Algorithmacy Conference in Port of Spain has concluded/);
   assert.match(html, /2027 call for papers is open/);
+  assert.equal(html.includes('EventScheduled'), false);
+  assert.match(html, /2026 · First conference \(archive\)/);
+  assert.match(html, /2027 · Second conference \(call for papers\)/);
+  assert.match(html, /Submit an abstract/);
+  assert.match(html, /See the 2026 conference/);
+  const research = fs.readFileSync(path.join(root, 'research/index.html'), 'utf8');
+  assert.match(research, /149 foundations studies/);
+  assert.equal(research.includes('134+'), false);
+  assert.match(research, /in-silico/i);
+  assert.match(research, /ostensive, parochial, directly dyadic/);
+  assert.match(research, /symbolic, representational, moderated dyadic/);
+  assert.match(research, /opaque, cooptive, irreducible triadic/);
+  const logistics = fs.readFileSync(path.join(root, 'logistics/index.html'), 'utf8');
+  assert.match(logistics, /2027 logistics/);
+  assert.match(logistics, /to be announced/);
+  assert.match(logistics, /2026 archive/);
   const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
   const full = fs.readFileSync(path.join(root, 'llms-full.txt'), 'utf8');
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
@@ -365,9 +381,14 @@ test('2027 instructions say six tracks and 2026 instructions stay at five', () =
 
   const submit = fs.readFileSync(path.join(root, 'submit/index.html'), 'utf8');
   const form = sliceBetween(submit, 'id="web-form"', 'id="ai-prompt"');
-  assert.match(form, /TR\.05 — Methods, Lineage &amp; Practice/);
-  assert.equal(form.includes('TR.06'), false);
-  assert.match(submit, /5 thematic tracks/);
+  assert.match(form, /TR\.05 The Human Decider: Cognitive, Biological, and Affective Dimensions/);
+  assert.match(form, /TR\.06 Stratification, Labor, and the Hidden Animator/);
+  assert.match(form, /name="conference" value="2027"/);
+  assert.match(submit, /6 thematic tracks for 2027/);
+  assert.match(submit, /September 30, 2027/);
+  assert.match(submit, /Agentic AI Ecosystems/);
+  assert.match(submit, /href="\/#2026"/);
+  assert.equal(submit.includes('CFP / V01 · 2026'), false);
   const prompt = sliceBetween(submit, 'id="prompt-textarea"', '</textarea>');
   assert.match(prompt, /TR\.06 — Stratification, Labor, and the Hidden Animator/);
   assert.match(prompt, /2026 \(five tracks\)/);
@@ -383,7 +404,8 @@ test('2027 instructions say six tracks and 2026 instructions stay at five', () =
   const wellKnown = fs.readFileSync(path.join(root, '.well-known/llms.txt'), 'utf8');
   assert.equal(llms, wellKnown);
   assert.match(llms, /The 2027 form accepts six tracks/);
-  assert.match(llms, /2026 web form \(five tracks, TR\.01 through TR\.05\)/);
+  assert.match(llms, /2027 web form \(six tracks, TR\.01 through TR\.06\)/);
+  assert.match(llms, /149 foundations studies/);
   assert.match(llms, /A 2026 submission still uses TR\.01 through TR\.05/);
 
   const mcp = fs.readFileSync(path.join(root, 'handlers/mcp.js'), 'utf8');
