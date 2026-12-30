@@ -145,7 +145,8 @@
   fill: white;
 }
 
-.speaker-modal__slides {
+.speaker-modal__slides,
+.speaker-modal__keynote {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -164,15 +165,25 @@
   letter-spacing: 0.02em;
 }
 
-.speaker-modal__slides:hover {
+.speaker-modal__slides:hover,
+.speaker-modal__keynote:hover {
   background: var(--signal);
   transform: translateY(-1px);
 }
 
-.speaker-modal__slides svg {
+.speaker-modal__slides svg,
+.speaker-modal__keynote svg {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
+}
+
+.speaker-modal__keynote {
+  background: var(--cool);
+}
+
+.speaker-modal__keynote:hover {
+  background: #3d7ad4;
 }
 
 /* Mobile stacking */

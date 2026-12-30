@@ -6,21 +6,24 @@ const speakerData = {
     title: 'AI engineer and convenor, Global Algorithmacy Conference',
     bio: 'Roger Hunt is a PhD candidate in Organisational Theory at Bentley University and an AI engineer specialising in Application Layer Communication. He leads Ludwitt Academy and convenes the Global Algorithmacy Conference.',
     photo: '/images/speakers/roger-hunt.jpg',
-    linkedin: 'https://www.linkedin.com/in/rogerjgs404040/'
+    linkedin: 'https://www.linkedin.com/in/rogerjgs404040/',
+    keynote: '#keynote-roger-hunt'
   },
   'antonio-mele': {
     name: 'Antonio Mele',
     title: 'Associate Professor of Economics, LSE',
     bio: 'Antonio Mele is Associate Professor of Economics at LSE. He specialises in macroeconomics, monetary economics and computational methods. His research explores financial markets, monetary policy, decision-making and AI.',
     photo: '/images/speakers/antonio-mele.jpg',
-    linkedin: 'https://www.linkedin.com/in/antonio-mele-6387821/'
+    linkedin: 'https://www.linkedin.com/in/antonio-mele-6387821/',
+    keynote: '#keynote-antonio-mele'
   },
   'antonio-scala': {
     name: 'Antonio Scala',
     title: 'Research Director, CNR and Professor, Sapienza University of Rome',
     bio: 'Antonio Scala is Research Director at Italy\'s CNR and Professor at Sapienza University of Rome. His research applies network science to systemic risk, infrastructure, misinformation and network medicine.',
     photo: '/images/speakers/antonio-scala.jpg',
-    linkedin: 'https://www.linkedin.com/in/antonio-scala-1b298b19'
+    linkedin: 'https://www.linkedin.com/in/antonio-scala-1b298b19',
+    keynote: '#keynote-antonio-scala'
   },
   'chevonnese-chevers-whyte': {
     name: 'Chevonnese Chevers Whyte',
@@ -131,6 +134,7 @@ const modalTitle = document.getElementById('modal-title');
 const modalBio = document.getElementById('modal-bio');
 const modalLinkedin = document.getElementById('modal-linkedin');
 const modalSlides = document.getElementById('modal-slides');
+const modalKeynote = document.getElementById('modal-keynote');
 
 let lastFocusedElement = null;
 const focusableSelectors = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -161,6 +165,14 @@ function openSpeakerModal(speakerId) {
     modalSlides.style.display = 'inline-flex';
   } else {
     modalSlides.style.display = 'none';
+  }
+
+  // Handle keynote recording link - show only if available
+  if (speaker.keynote && modalKeynote) {
+    modalKeynote.href = speaker.keynote;
+    modalKeynote.style.display = 'inline-flex';
+  } else if (modalKeynote) {
+    modalKeynote.style.display = 'none';
   }
 
   // Show modal
@@ -224,12 +236,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const speakerId = card.getAttribute('data-speaker-id');
     
     // Click handler
-    card.addEventListener('click', () => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
       openSpeakerModal(speakerId);
     });
 
     // Keyboard handler
     card.addEventListener('keydown', (e) => {
+      if (e.target.closest('a')) return;
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         openSpeakerModal(speakerId);
@@ -242,6 +256,13 @@ document.addEventListener('DOMContentLoaded', () => {
   closeButtons.forEach(btn => {
     btn.addEventListener('click', closeSpeakerModal);
   });
+
+  // In-page keynote links close the modal so the recording is visible.
+  if (modalKeynote) {
+    modalKeynote.addEventListener('click', () => {
+      closeSpeakerModal();
+    });
+  }
 
   // Esc key handler
   document.addEventListener('keydown', (e) => {

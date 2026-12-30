@@ -253,10 +253,61 @@ src="https://www.facebook.com/tr?id=1781270322968859&ev=PageView&noscript=1"
     })();
   </script>
 
-  <section class="media-soon" id="media" aria-label="Conference media" hidden>
-    <div class="media-soon-frame">
-      <p class="media-soon-kicker">From the meeting</p>
-      <p class="media-soon-text">Photos, videos and more coming soon</p>
+  <section class="media-archive" id="media" aria-label="Conference media" hidden>
+    <div class="media-archive-head">
+      <p class="media-archive-kicker">From the meeting</p>
+      <h2 class="media-archive-title">Day 1 keynote recordings</h2>
+      <p class="media-archive-lede">Wednesday, Oct 28, 2026 · Imax</p>
+    </div>
+    <div class="media-archive-list">
+      <article class="media-keynote" id="keynote-roger-hunt">
+        <h3 class="media-keynote-speaker">Roger Hunt</h3>
+        <p class="media-keynote-talk">How do people navigate dynamic interactions?</p>
+        <div class="media-embed">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/YaYT2KVZdWY"
+            title="Roger Hunt keynote recording: How do people navigate dynamic interactions?"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <p class="media-keynote-fallback">
+          <a href="https://www.youtube.com/watch?v=YaYT2KVZdWY" target="_blank" rel="noopener noreferrer">Watch Roger Hunt keynote on YouTube<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </p>
+      </article>
+      <article class="media-keynote" id="keynote-antonio-scala">
+        <h3 class="media-keynote-speaker">Antonio Scala</h3>
+        <p class="media-keynote-talk">When the mediator also structures the interaction: how algorithmic systems shape what counts as action, response, and responsibility</p>
+        <div class="media-embed">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/697OrcxAokw"
+            title="Antonio Scala keynote recording: When the mediator also structures the interaction"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <p class="media-keynote-fallback">
+          <a href="https://www.youtube.com/watch?v=697OrcxAokw" target="_blank" rel="noopener noreferrer">Watch Antonio Scala keynote on YouTube<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </p>
+      </article>
+      <article class="media-keynote" id="keynote-antonio-mele">
+        <h3 class="media-keynote-speaker">Antonio Mele</h3>
+        <p class="media-keynote-talk">AI-Enhanced Learning</p>
+        <div class="media-embed">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/9a8X8H0qw7A"
+            title="Antonio Mele keynote recording: AI-Enhanced Learning"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <p class="media-keynote-fallback">
+          <a href="https://www.youtube.com/watch?v=9a8X8H0qw7A" target="_blank" rel="noopener noreferrer">Watch Antonio Mele keynote on YouTube<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </p>
+      </article>
     </div>
   </section>
 
@@ -400,6 +451,7 @@ src="https://www.facebook.com/tr?id=1781270322968859&ev=PageView&noscript=1"
             <span class="kaff">AI engineer and convenor, Global Algorithmacy Conference</span>
             <div class="kcard-gradient-divider"></div>
             <span class="ktopic">How do people navigate dynamic interactions?</span>
+            <a class="kwatch" href="#keynote-roger-hunt">Watch the keynote</a>
           </div>
         </article>
         <article class="kcard is-clickable" role="button" tabindex="0" data-speaker-id="antonio-scala">
@@ -411,6 +463,7 @@ src="https://www.facebook.com/tr?id=1781270322968859&ev=PageView&noscript=1"
             <span class="kaff">Research Director, CNR and Professor, Sapienza University of Rome</span>
             <div class="kcard-gradient-divider"></div>
             <span class="ktopic">When the mediator also structures the interaction: how algorithmic systems shape what counts as action, response, and responsibility</span>
+            <a class="kwatch" href="#keynote-antonio-scala">Watch the keynote</a>
           </div>
         </article>
         <article class="kcard is-clickable" role="button" tabindex="0" data-speaker-id="antonio-mele">
@@ -422,6 +475,7 @@ src="https://www.facebook.com/tr?id=1781270322968859&ev=PageView&noscript=1"
             <span class="kaff">London School of Economics and Political Science</span>
             <div class="kcard-gradient-divider"></div>
             <span class="ktopic">AI-Enhanced Learning</span>
+            <a class="kwatch" href="#keynote-antonio-mele">Watch the keynote</a>
           </div>
         </article>
       </div>
@@ -1734,6 +1788,13 @@ src="https://www.facebook.com/tr?id=1781270322968859&ev=PageView&noscript=1"
           <path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
         <span>View slides</span>
+      </a>
+      <a class="speaker-modal__keynote" id="modal-keynote" href="" style="display: none">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 6.5v11l9-5.5-9-5.5z" fill="currentColor"/>
+          <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        </svg>
+        <span>Watch the keynote</span>
       </a>
     </div>
   </div>
