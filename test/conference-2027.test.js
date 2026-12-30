@@ -105,12 +105,51 @@ test('closing the thank-you is remembered and the control needs the script', () 
   assert.match(html, /localStorage\.getItem\('algorithmacy-thanks-dismissed'\) === '1'/);
 });
 
-test('media placeholder sits under the thank-you', () => {
+test('Day 1 keynote recordings sit under the thank-you and stay out of 2027', () => {
   const thanksAt = html.indexOf('id="thanks"');
-  const mediaAt = html.indexOf('Photos, videos and more coming soon');
+  const mediaAt = html.indexOf('id="media"');
   const tabsAt = html.indexOf('id="year-tabs"');
   assert.ok(thanksAt < mediaAt && mediaAt < tabsAt);
   assert.match(html, /aria-label="Conference media"/);
+  assert.match(html, /Day 1 keynote recordings/);
+  assert.equal(html.includes('Photos, videos and more coming soon'), false);
+  assert.equal(html.includes('drive.google.com'), false);
+
+  const media = sliceBetween(html, 'id="media"', 'id="year-tabs"');
+  const ids = [
+    ['Roger Hunt', 'YaYT2KVZdWY', 'How do people navigate dynamic interactions?'],
+    ['Antonio Scala', '697OrcxAokw', 'When the mediator also structures the interaction'],
+    ['Antonio Mele', '9a8X8H0qw7A', 'AI-Enhanced Learning'],
+  ];
+  let cursor = -1;
+  for (const [name, videoId, talk] of ids) {
+    const nameAt = media.indexOf(name);
+    assert.ok(nameAt > cursor, `order: ${name}`);
+    cursor = nameAt;
+    assert.ok(media.includes(talk), talk);
+    assert.match(media, new RegExp(`youtube-nocookie\\.com/embed/${videoId}`));
+    assert.match(media, new RegExp(`youtube\\.com/watch\\?v=${videoId}`));
+    assert.match(media, new RegExp(`title="[^"]*${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^"]*"`));
+  }
+  assert.match(media, /loading="lazy"/);
+  assert.match(media, /allowfullscreen/);
+  assert.match(media, /referrerpolicy="strict-origin-when-cross-origin"/);
+  assert.match(media, /allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"/);
+  assert.doesNotMatch(media, /[?&]autoplay=1\b/);
+
+  const call = html.slice(html.indexOf('id="2027"'));
+  assert.equal(call.includes('youtube-nocookie.com/embed/'), false);
+  assert.equal(call.includes('Day 1 keynote recordings'), false);
+
+  const vercel = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+  const rule = vercel.headers.find((item) => item.source === '/(.*)');
+  const headers = Object.fromEntries(rule.headers.map((item) => [item.key, item.value]));
+  assert.equal(headers['Referrer-Policy'], 'strict-origin-when-cross-origin');
+  assert.match(headers['Content-Security-Policy'], /frame-src[^;]*https:\/\/www\.youtube-nocookie\.com/);
+  assert.match(headers['Content-Security-Policy'], /frame-src[^;]*https:\/\/www\.youtube\.com/);
+  assert.doesNotMatch(headers['Content-Security-Policy'], /drive\.google\.com/);
+
+  assert.match(tabsJs, /id === 'thanks' \|\| id === 'media' \|\| id\.indexOf\('keynote-'\) === 0/);
 });
 
 test('year tabs are accessible and deep-linkable, with 2027 as the default panel', () => {
@@ -202,7 +241,8 @@ test('the AI Polish tab matches the source file, whitespace aside', () => {
 });
 
 test('2027 call uses the 2026 submission mechanism and states tentative dates, a deadline, and Port of Spain', () => {
-  const call = html.slice(html.indexOf('id="cfp-2027"'));
+  // Shared chrome after the year panels (speaker modal) is outside the 2027 call.
+  const call = sliceBetween(html, 'id="cfp-2027"', 'id="speaker-modal"');
   assert.match(call, /Decision Experience Design/);
   assert.match(call, /Tentatively the last week of October 2027 \(subject to change\)/);
   assert.match(call, /The location is Port of Spain, Trinidad and Tobago/);

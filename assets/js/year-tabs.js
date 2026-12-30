@@ -2,7 +2,7 @@
 // Default is 2027 (the open call). #2026, and any hash that points inside the
 // 2026 panel, opens the archive. Arrow keys move between tabs.
 
-// The thank-you and media placeholder belong to the 2026 archive. They stay
+// The thank-you and media section belong to the 2026 archive. They stay
 // hidden on the 2027 call so they do not sit above that hero.
 function thanksDismissed() {
   try { return localStorage.getItem('algorithmacy-thanks-dismissed') === '1'; }
@@ -41,6 +41,8 @@ function syncArchiveChrome(year) {
     var id = hashId();
     if (id === '2026') return '2026';
     if (id === '2027' || !id) return '2027';
+    // Archive chrome above the year tabs (thank-you, media, keynote embeds).
+    if (id === 'thanks' || id === 'media' || id.indexOf('keynote-') === 0) return '2026';
     var el = document.getElementById(id);
     if (el && panels['2026'] && panels['2026'].contains(el)) return '2026';
     if (el && panels['2027'] && panels['2027'].contains(el)) return '2027';
@@ -76,7 +78,9 @@ function syncArchiveChrome(year) {
         window.scrollTo(0, 0);
       } else {
         var el = document.getElementById(id);
-        if (el && panels[year].contains(el)) {
+        var inPanel = el && panels[year] && panels[year].contains(el);
+        var archiveChrome = el && (id === 'thanks' || id === 'media' || id.indexOf('keynote-') === 0);
+        if (inPanel || archiveChrome) {
           requestAnimationFrame(function () { el.scrollIntoView(); });
         }
       }

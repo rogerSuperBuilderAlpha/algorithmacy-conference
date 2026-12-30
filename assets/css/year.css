@@ -72,36 +72,88 @@
 .thanks-list li{ margin: 0 0 8px; }
 .thanks-list li:last-child{ margin-bottom: 0; }
 
-.media-soon{
+.media-archive{
   margin: 8px 0 22px;
 }
-.media-soon[hidden]{ display: none !important; }
-.media-soon-frame{
-  min-height: 148px;
-  padding: 28px 18px;
-  border: 1px dashed var(--line-strong);
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  text-align: center;
-  background:
-    radial-gradient(70% 90% at 50% 0%, rgba(90,155,255,0.10), transparent 70%),
-    var(--pitch-2);
+.media-archive[hidden]{ display: none !important; }
+.media-archive-head{
+  margin: 0 0 18px;
 }
-.media-soon-kicker{
-  margin: 0;
+.media-archive-kicker{
+  margin: 0 0 8px;
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--ink-faint);
 }
-.media-soon-text{
+.media-archive-title{
+  margin: 0 0 6px;
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.media-archive-lede{
   margin: 0;
-  font-size: clamp(16px, 2vw, 18px);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--ink-soft);
+}
+.media-archive-list{
+  display: grid;
+  gap: 22px;
+}
+.media-keynote{
+  margin: 0;
+  padding: 18px 16px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background:
+    radial-gradient(70% 90% at 50% 0%, rgba(90,155,255,0.08), transparent 70%),
+    var(--pitch-2);
+}
+.media-keynote-speaker{
+  margin: 0 0 4px;
+  font-size: clamp(18px, 2.2vw, 22px);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.media-keynote-talk{
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.media-embed{
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #0b0d12;
+}
+.media-embed iframe{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.media-keynote-fallback{
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.media-keynote-fallback a{
+  color: var(--cool);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.media-keynote-fallback a:hover{
   color: var(--ink);
 }
 
@@ -255,7 +307,8 @@
   .thanks-list,
   .cfp p,
   .cfp li{ font-size: 15.5px; }
-  .media-soon-frame{ min-height: 120px; padding: 22px 14px; }
+  .media-keynote{ padding: 16px 12px 14px; }
+  .media-keynote-talk{ font-size: 13.5px; }
   .year-bar{ align-items: flex-start; }
   .topstrip .right{ width: 100%; justify-content: flex-start; gap: 12px; }
 }

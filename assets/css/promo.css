@@ -149,6 +149,26 @@
     line-height: 1.5;
     font-weight: 500;
   }
+  .kcard .kwatch{
+    align-self: flex-start;
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--cool);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(90,155,255,.35);
+    padding-bottom: 1px;
+  }
+  .kcard .kwatch:hover{
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+  .kcard .kwatch:focus-visible{
+    outline: 2px solid var(--cool);
+    outline-offset: 3px;
+  }
   .kcard .ktba{ align-self: flex-start; font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--signal); border: 1px dashed rgba(255,89,69,.4); padding: 3px 8px; border-radius: 4px; }
   .kcard .kds{ align-self: flex-start; font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); background: rgba(255,89,69,.08); border: 1px solid rgba(255,89,69,.3); padding: 4px 8px; border-radius: 4px; }
 
