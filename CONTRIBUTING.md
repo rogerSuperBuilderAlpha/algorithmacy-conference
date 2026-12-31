@@ -109,7 +109,7 @@ The open call is the Second Algorithmacy Conference (2027).
 | Milestone | Date |
 |---|---|
 | Submissions open | now |
-| Conference | Tentatively the last week of October 2027 (subject to change) |
+| Conference | The last week of October 2027 |
 | Location | Port of Spain, Trinidad and Tobago |
 | Submissions close | **September 30, 2027** |
 | Review | Rolling until September 30, 2027. Submissions are reviewed as they arrive. |

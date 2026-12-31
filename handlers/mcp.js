@@ -99,12 +99,11 @@ Optional:
                    by Sarah Witmer); still pick a track
   conference     — "2027" for the Second Algorithmacy Conference. Omit for 2026.
                    The 2026 meeting has concluded. The 2027 call is open.
-                   Tentatively the last week of October 2027 (subject to change), in Port of Spain, Trinidad and Tobago.
+                   The last week of October 2027, in Port of Spain, Trinidad and Tobago.
                    Abstract deadline: September 30, 2027.
                    Review is rolling until then, so submissions are reviewed as they arrive.
 
-The 2027 call for papers is open. Tentatively the last week of October 2027
-(subject to change), in Port of Spain, Trinidad and Tobago. The abstract deadline is
+The 2027 call for papers is open. The last week of October 2027, in Port of Spain, Trinidad and Tobago. The abstract deadline is
 September 30, 2027. Review is rolling until then, so submissions are reviewed
 as they arrive. The 2026 meeting has concluded. All submissions and reviews are
 public; the pull request timestamp is the author's priority record. A 2027

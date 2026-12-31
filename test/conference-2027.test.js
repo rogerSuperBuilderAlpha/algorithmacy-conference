@@ -201,10 +201,12 @@ test('the AI Polish tab matches the source file, whitespace aside', () => {
   assert.equal(got, sourceNorm);
 });
 
-test('2027 call uses the 2026 submission mechanism and states tentative dates, a deadline, and Port of Spain', () => {
+test('2027 call uses the 2026 submission mechanism and states confirmed dates, a deadline, and Port of Spain', () => {
   const call = html.slice(html.indexOf('id="cfp-2027"'));
   assert.match(call, /Decision Experience Design/);
-  assert.match(call, /Tentatively the last week of October 2027 \(subject to change\)/);
+  assert.match(call, /The last week of October 2027/);
+  assert.doesNotMatch(call, /[Tt]entative/);
+  assert.doesNotMatch(call, /subject to change/);
   assert.match(call, /The location is Port of Spain, Trinidad and Tobago/);
   assert.doesNotMatch(call, /Venue to be announced/);
   assert.match(call, /The abstract deadline is September 30, 2027/);
@@ -258,6 +260,14 @@ test('2027 call uses the 2026 submission mechanism and states tentative dates, a
   assert.match(html, /name="description"[^>]*Port of Spain, Trinidad and Tobago/);
   assert.match(html, /property="og:description"[^>]*Port of Spain, Trinidad and Tobago/);
   assert.match(html, /name="twitter:description"[^>]*Port of Spain, Trinidad and Tobago/);
+  const panel2027 = html.slice(html.indexOf('id="2027"'));
+  assert.match(panel2027, /The last week of October 2027/);
+  assert.doesNotMatch(panel2027, /[Tt]entative/);
+  assert.doesNotMatch(panel2027, /subject to change/);
+  assert.doesNotMatch(html, /2027-10-/);
+  const archive = sliceBetween(html, 'id="2026"', 'id="2027"');
+  assert.match(archive, /Oct 28–31, 2026/);
+  assert.match(archive, /Sarah Witmer/);
 });
 
 test('public descriptions say 2026 has concluded and the 2027 call is open', () => {
@@ -279,13 +289,18 @@ test('public descriptions say 2026 has concluded and the 2027 call is open', () 
   assert.match(logistics, /2027 logistics/);
   assert.match(logistics, /to be announced/);
   assert.match(logistics, /2026 archive/);
+  assert.match(logistics, /last week of October 2027/);
+  assert.doesNotMatch(logistics, /[Tt]entative/);
+  assert.doesNotMatch(logistics, /subject to change/);
   const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
   const full = fs.readFileSync(path.join(root, 'llms-full.txt'), 'utf8');
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
   for (const text of [llms, full]) {
     assert.match(text, /has concluded/);
     assert.match(text, /2027/);
-    assert.match(text, /Tentatively the last week of October 2027 \(subject to change\)/);
+    assert.match(text, /The last week of October 2027/);
+    assert.doesNotMatch(text, /[Tt]entative/);
+    assert.doesNotMatch(text, /subject to change/);
     assert.match(text, /Port of Spain, Trinidad and Tobago/);
     assert.doesNotMatch(text, /Venue to be announced/);
     assert.match(text, /September 30, 2027/);
@@ -386,6 +401,9 @@ test('2027 instructions say six tracks and 2026 instructions stay at five', () =
   assert.match(form, /name="conference" value="2027"/);
   assert.match(submit, /6 thematic tracks for 2027/);
   assert.match(submit, /September 30, 2027/);
+  assert.match(submit, /The last week of October 2027/);
+  assert.doesNotMatch(submit, /[Tt]entative/);
+  assert.doesNotMatch(submit, /subject to change/);
   assert.match(submit, /Agentic AI Ecosystems/);
   assert.match(submit, /href="\/#2026"/);
   assert.equal(submit.includes('CFP / V01 · 2026'), false);
@@ -393,7 +411,9 @@ test('2027 instructions say six tracks and 2026 instructions stay at five', () =
   assert.match(prompt, /TR\.06 — Stratification, Labor, and the Hidden Animator/);
   assert.match(prompt, /2026 \(five tracks\)/);
   assert.match(prompt, /TR\.05 — Methods, Lineage & Practice/);
-  assert.match(prompt, /Tentatively the last week of October 2027 \(subject to change\)/);
+  assert.match(prompt, /The last week of October 2027/);
+  assert.doesNotMatch(prompt, /[Tt]entative/);
+  assert.doesNotMatch(prompt, /subject to change/);
   assert.match(prompt, /Port of Spain, Trinidad and Tobago/);
   assert.doesNotMatch(prompt, /Venue to be announced/);
   assert.match(prompt, /Abstract deadline: September 30, 2027/);
@@ -412,7 +432,9 @@ test('2027 instructions say six tracks and 2026 instructions stay at five', () =
   assert.match(mcp, /six ids, TR\.01 through TR\.06/);
   assert.match(mcp, /five ids, TR\.01 through TR\.05/);
   assert.match(mcp, /TR\.06 is rejected for 2026/);
-  assert.match(mcp, /Tentatively the last week of October 2027 \(subject to change\)/);
+  assert.match(mcp, /The last week of October 2027/);
+  assert.doesNotMatch(mcp, /[Tt]entative/);
+  assert.doesNotMatch(mcp, /subject to change/);
   assert.match(mcp, /Abstract deadline: September 30, 2027/);
   assert.match(mcp, /Port of Spain, Trinidad and Tobago/);
   assert.doesNotMatch(mcp, /Venue to be announced/);
